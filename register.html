@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - السوق المفتوح</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>
+                    <span class="site-name-text">السوق المفتوح</span>
+                    <img class="verified-badge" alt="موثّق" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M22 12l-2.122 2.829.283 3.535-3.464.707L14 22l-2.829-2.122L7.636 20.16l-.707-3.464L4 14l2.122-2.829-.283-3.535 3.464-.707L10 2l2.829 2.122 3.535-.283.707 3.464L20 10l-2.122 2.829z' fill='%2300c853'/><path d='M10.5 13.5l-2-2 1.414-1.414L10.5 10.672l3.586-3.586L15.5 8.5 10.5 13.5z' fill='%23ffffff'/></svg>" />
+                </h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="login.html">تسجيل الدخول</a>
+                <a href="#" id="logoutLink" style="display:none;" onclick="logout(); return false;">تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Form -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <h2>إنشاء حساب جديد</h2>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="regName">الاسم الكامل</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">البريد الإلكتروني</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">رقم الهاتف</label>
+                        <input type="tel" id="regPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regCountry">الدولة</label>
+                        <select id="regCountry" required>
+                            <option value="">اختر الدولة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">كلمة المرور</label>
+                        <input type="password" id="regPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPasswordConfirm">تأكيد كلمة المرور</label>
+                        <input type="password" id="regPasswordConfirm" required>
+                    </div>
+                    <button type="submit" class="btn-primary">إنشاء حساب</button>
+                </form>
+                <p class="auth-link">
+                    لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a>
+                </p>
+                <div id="registerError" class="error-message" style="display:none;"></div>
+                <div id="registerSuccess" class="success-message" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuthStatus();
+        updateSiteName();
+        updateSiteColor();
+        // Load countries on page load
+        loadCountriesForRegistration();
+    </script>
+</body>
+</html>
+
